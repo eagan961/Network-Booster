@@ -534,7 +534,7 @@ pub fn repair_installation() -> String {
         return format!(
             "{summary}Run these commands in the trusted Network Booster source checkout.\n\
              cargo build --release --locked\n\
-             sudo ./scripts/install.sh --repair --operator \"$(id -un)\""
+             sudo ./scripts/install.sh --repair --operator-current"
         );
     }
     match Command::new(PKEXEC).arg(INSTALLER).arg("--repair").output() {

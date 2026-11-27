@@ -19,32 +19,34 @@ Network Booster prioritizes **upload traffic only**. Results depend on the netwo
 
 You'll need a Linux desktop with systemd, a stable Rust toolchain with Cargo, a C compiler, pkg-config, and the GTK 4 development libraries.
 
+Run the scripts directly from your terminal. Linux uses the `/bin/sh` interpreter named in each script, so the same commands work across login shells, including Bash, Fish, and Zsh.
+
 ### Desktop monitoring
 
 From the repository directory, build the app and install the launcher as your regular user.
 
 ```sh
 cargo build --release --locked
-bash scripts/install-desktop.sh
+./scripts/install-desktop.sh
 ```
 
 Open **Network Booster** from your application menu. It starts the private monitor on demand when the system service is unavailable.
 
 ### Upload prioritization
 
-Install the `ip`, `tc`, and `nft` tools, then run the system installer after building.
+Install the `ip`, `tc`, and `nft` tools, then run the system installer from your desktop user’s terminal after building.
 
 ```sh
-sudo bash scripts/install.sh --operator "$(id -un)"
+sudo ./scripts/install.sh --operator-current
 ```
 
-Sign out and back in for the operator group membership to take effect. Open **Network Booster**, enter your measured upload capacity in **Settings**, and select **Automatic** or **Manual**. Upload optimization starts disabled on a fresh install. The dashboard reports when it becomes active.
+`--operator-current` grants access to the account that ran `sudo`. To name a different account, use `--operator USERNAME`. Sign out and back in for the operator group membership to take effect. Open **Network Booster**, enter your measured upload capacity in **Settings**, and select **Automatic** or **Manual**. Upload optimization starts disabled on a fresh install. The dashboard reports when it becomes active.
 
 ## Troubleshooting and removal
 
 - Check service and connection status with `systemctl status network-booster.service` and `booster-cli diagnostics`.
 - Run `booster-cli disable` to turn off upload optimization and keep monitoring.
-- Run `sudo bash scripts/uninstall.sh` to remove the system installation. The script keeps local settings for reinstall.
+- Run `sudo ./scripts/uninstall.sh` to remove the system installation. The script keeps local settings for reinstall.
 - If installation or removal reports pending queue recovery, inspect `journalctl -u network-booster.service`. With the service stopped, run the installed daemon with `sudo /usr/bin/booster-daemon --restore-only` and retry the original operation after recovery succeeds.
 
 See the [development guide](docs/development.md) for the Rust workspace layout, tests, benchmarks, and packaging notes.
