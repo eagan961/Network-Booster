@@ -1,0 +1,32 @@
+[Unit]
+Description=Network Booster traffic monitor and upload shaper
+After=network.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=root
+Group=network-booster
+ExecStart=/usr/bin/booster-daemon
+ExecStopPost=/usr/bin/booster-daemon --restore-only
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=20s
+RuntimeDirectory=network-booster
+RuntimeDirectoryMode=0750
+StateDirectory=network-booster
+StateDirectoryMode=0700
+UMask=0077
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_BPF CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

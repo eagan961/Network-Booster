@@ -1,0 +1,31 @@
+/target/
+
+# Rust build files
+/target/
+**/target/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+*.log
+*.swp
+
+# Private keys
+*.pem
+*.key
+
+# IDE files
+.idea/
+.vscode/
+
+# Local build outputs
+/dist/
+/build/
+
+*.pkg.tar.*
+/pkg/
+/src/

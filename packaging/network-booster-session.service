@@ -1,0 +1,14 @@
+[Unit]
+Description=Network Booster monitor for this desktop session
+
+[Service]
+Type=notify
+NotifyAccess=main
+StateDirectory=network-booster-session
+StateDirectoryMode=0700
+ExecStart="%h/.local/lib/network-booster/booster-daemon" --session "%S/network-booster-session"
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=default.target

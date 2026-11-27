@@ -1,0 +1,9 @@
+[package]
+name = "booster-monitor"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+booster-core = { path = "../booster-core" }
+libc = "0.2"

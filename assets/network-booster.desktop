@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Network Booster
+Comment=Monitor application traffic and adjust network priorities
+Icon=network-booster
+Exec=booster-gui
+Terminal=false
+Categories=Network;Monitor;GTK;
+StartupNotify=true
